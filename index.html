@@ -16,7 +16,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://andreas-brey.vercel.app/">
 <meta property="og:title" content="Andréas Brey, ingénieur front-end, accessibilité RGAA et IA">
-<meta property="og:description" content="Accessibilité web (WCAG 2.2, EN 301 549, RGAA), développement avec des agents IA, architecture JavaScript. Seize ans de métier, onze sur le même produit.">
+<meta property="og:description" content="Accessibilité web (WCAG 2.2, EN 301 549, RGAA), développement avec des agents IA, architecture JavaScript. Seize ans d'expérience.">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:image" content="https://andreas-brey.vercel.app/img/og.png">
@@ -44,7 +44,7 @@
   "address": { "@type": "PostalAddress", "addressLocality": "Strasbourg", "addressCountry": "FR" },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "Conservatoire National des Arts et Métiers" },
   "knowsLanguage": ["fr", "en"],
-  "knowsAbout": ["Accessibilité numérique", "Audit RGAA", "WCAG 2.2", "WAI-ARIA", "EN 301 549", "RGAA", "JavaScript", "TypeScript", "Développement agentique"],
+  "knowsAbout": ["Accessibilité numérique", "Audit RGAA", "WCAG 2.2", "WAI-ARIA", "EN 301 549", "RGAA", "JavaScript", "TypeScript", "ReactJs", "Développement agentique"],
   "sameAs": [
     "https://www.linkedin.com/in/andreas-brey-a64134b9",
     "https://github.com/andreas-brey",
@@ -371,10 +371,9 @@ a:hover { text-decoration-thickness: 2px; }
   padding: 0.7rem 0.6rem 0.85rem;
   border-inline-end: 1px solid var(--rule);
 }
-/* 2 ans, 3 ans et 11 ans sur une échelle de seize. */
-.measure-seg:nth-child(1) { flex: 0 0 12.5%; }
-.measure-seg:nth-child(2) { flex: 0 0 18.75%; background: var(--paper-alt); }
-.measure-seg:nth-child(3) { flex: 0 0 68.75%; }
+/* Deux segments sur une échelle de 2009 à 2026 : 2009-2015, puis 2015-2026. */
+.measure-seg:nth-child(1) { flex: 0 0 35.3%; background: var(--paper-alt); }
+.measure-seg:nth-child(2) { flex: 0 0 64.7%; }
 .seg-years {
   display: flex;
   justify-content: space-between;
@@ -392,10 +391,17 @@ a:hover { text-decoration-thickness: 2px; }
   line-height: 1.25;
   hyphens: manual;
 }
+.seg-note {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
 .tick {
   position: absolute;
   top: -2.4rem;
-  left: 15.6%;
+  left: 20.6%;
   height: 2.4rem;
   display: flex;
   align-items: flex-start;
@@ -430,9 +436,9 @@ a:hover { text-decoration-thickness: 2px; }
   height: var(--rise);
   border-inline-end: 2px dotted var(--accent);
 }
-/* 2024, 2025 et 2026 sur l'échelle de seize ans. */
-.mark:nth-child(1) { left: 87.5%; --rise: 2.4rem; }
-.mark:nth-child(2) { left: 93.75%; --rise: 3.8rem; }
+/* 2024, 2025 et 2026 sur la même échelle. */
+.mark:nth-child(1) { left: 88.2%; --rise: 2.4rem; }
+.mark:nth-child(2) { left: 94.1%; --rise: 3.8rem; }
 .mark:nth-child(3) { left: 100%; --rise: 5.2rem; }
 .measure figcaption {
   margin-top: 1.1rem;
@@ -455,7 +461,7 @@ a:hover { text-decoration-thickness: 2px; }
     border-inline-end: 0;
     border-block-start: 1px solid var(--rule);
   }
-  .measure-seg:nth-child(2) { background: none; }
+  .measure-seg:nth-child(1) { background: none; }
   .tick {
     position: static;
     display: block;
@@ -562,14 +568,6 @@ section + section { border-top: 1px solid var(--rule); }
 .entry p { color: var(--ink-muted); }
 .entry p.lead { color: var(--ink); }
 
-.aside-note {
-  margin-top: 0.85rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
-  color: var(--ink-muted);
-}
-
 .shifts { margin: 1.25rem 0 0; padding: 0; max-width: var(--measure); list-style: none; }
 .shifts li {
   position: relative;
@@ -592,14 +590,6 @@ section + section { border-top: 1px solid var(--rule); }
 .skill h3 { margin-bottom: 0.45rem; font-size: 0.9375rem; }
 .skill p { margin: 0; font-size: 0.9375rem; color: var(--ink-muted); }
 
-.aside {
-  background: var(--paper-alt);
-  border: 1px solid var(--rule);
-  padding: clamp(1.1rem, 3.5vw, 1.5rem);
-}
-.aside h3 { margin-bottom: 0.5rem; font-size: 0.9375rem; }
-.aside p { font-size: 0.875rem; color: var(--ink-muted); }
-.entry + .aside { margin-top: 2.75rem; }
 .project-links {
   display: flex;
   flex-wrap: wrap;
@@ -685,9 +675,9 @@ footer { padding-block: 0 clamp(2.5rem, 6vw, 4rem); }
       <h1>Andréas Brey</h1>
       <p class="role" data-i18n="role">Ingénieur front-end senior, référent accessibilité et développement agentique</p>
       <p class="place" data-i18n="place">Strasbourg, Grand Est, France</p>
-      <p class="tagline" data-i18n="tagline">Je rends accessibles des applications web que des entreprises utilisent chaque jour dans le monde entier, et je travaille avec des agents IA sans rien livrer que je n'aie vérifié.</p>
+      <p class="tagline" data-i18n="tagline">Je rends accessibles des applications web utilisées à l'international. Je développe avec des agents IA, et je valide par des tests tout ce qu'ils produisent.</p>
       <p class="jumps">
-        <a class="cv-link" href="/cv/andreas-brey-cv.pdf" type="application/pdf" hreflang="fr" rel="noopener" target="_blank"><span data-i18n="cvLink">Mon CV (PDF, 108 Ko)</span><span class="visually-hidden" data-i18n="newTab">ouvre un nouvel onglet</span></a>
+        <a class="cv-link" href="/cv/andreas-brey-cv.pdf" type="application/pdf" hreflang="fr" rel="noopener" target="_blank"><span data-i18n="cvLink">Mon CV (PDF, 122 Ko)</span><span class="visually-hidden" data-i18n="newTab">ouvre un nouvel onglet</span></a>
         <a href="#s-contact" data-i18n="contactJump">Me contacter</a>
       </p>
     </div>
@@ -696,42 +686,60 @@ footer { padding-block: 0 clamp(2.5rem, 6vw, 4rem); }
   <figure class="measure">
     <div class="measure-bar" aria-hidden="true">
       <div class="measure-seg">
-        <span class="seg-years"><span>2010</span></span>
-        <span class="seg-name" data-i18n="seg1">Missions .NET</span>
-      </div>
-      <div class="measure-seg">
-        <span class="seg-years"><span>2012</span></span>
-        <span class="seg-name" data-i18n="seg2">Ortho Clinical Diagnostics</span>
-        <!-- Le repère vit dans le segment de 2012 : positionné sur l'échelle
+        <span class="seg-years"><span>2009</span></span>
+        <span class="seg-name">Titanium</span>
+        <span class="seg-note" data-i18n="seg1Note">.NET, puis mission chez Ortho Clinical Diagnostics</span>
+        <!-- Le repère vit dans le segment de son époque : positionné sur l'échelle
              en grand écran, il reste au bon endroit une fois la frise empilée. -->
         <span class="tick"><span class="tick-label" data-i18n="tick">Ingénieur CNAM, juin 2012</span></span>
       </div>
       <div class="measure-seg">
-        <span class="seg-years"><span>2015</span><span>2026</span></span>
+        <span class="seg-years"><span>2015</span><span data-i18n="segNow">aujourd'hui</span></span>
         <span class="seg-name" data-i18n="seg3">Four J's Development Tools</span>
         <!-- Comme le repère de 2012, les jalons vivent dans leur segment : posés
              sur l'échelle en grand écran, listés sous lui une fois empilés. -->
         <span class="marks">
           <span class="mark"><span class="tick-label">2024 · Vite</span></span>
           <span class="mark"><span class="tick-label" data-i18n="mark2">2025 · Accessibilité critère produit, TestCafe</span></span>
-          <span class="mark"><span class="tick-label" data-i18n="mark3">2026 · Playwright, outil d'audit</span></span>
+          <span class="mark"><span class="tick-label">2026 · Playwright</span></span>
         </span>
       </div>
     </div>
     <figcaption>
       <!-- La frise est masquée aux lecteurs d'écran : ses jalons sont redits ici. -->
-      <span class="visually-hidden" data-i18n="marksAlt">Jalons techniques : Vite en 2024, accessibilité devenue critère produit et TestCafe en 2025, Playwright et outil d'audit en 2026.</span>
-      <span data-i18n="measureCaption">Seize ans de métier, trois employeurs, un seul produit depuis 2015.</span>
+      <span class="visually-hidden" data-i18n="marksAlt">Jalons techniques : Vite en 2024, accessibilité devenue critère produit et TestCafe en 2025, Playwright en 2026.</span>
+      <span data-i18n="measureCaption">Deux employeurs : Titanium, société de services à Strasbourg, puis Four J's Development Tools depuis 2015.</span>
       <span class="scale-note" data-i18n="scaleNote">L'échelle ci-dessus est proportionnelle à la durée réelle de chaque période.</span>
     </figcaption>
   </figure>
 
   <section class="section-lead" aria-labelledby="s-intro">
     <h2 class="visually-hidden" id="s-intro" data-i18n="introTitle">En bref</h2>
-    <p data-i18n="intro">Je développe des interfaces web depuis seize ans, presque toujours en JavaScript. Depuis 2015, je travaille chez Four J's Development Tools sur un client web que des entreprises utilisent tous les jours, partout dans le monde. Mon métier tient en trois questions : est-ce que ça tient la charge, est-ce que ce sera encore maintenable dans cinq ans, et est-ce que tout le monde peut s'en servir, au clavier et au lecteur d'écran compris.</p>
+    <p data-i18n="intro">Je développe des interfaces web depuis seize ans, presque toujours en JavaScript. Depuis 2015, je travaille chez Four J's Development Tools sur un client web utilisé à l'international. Je m'occupe d'architecture front-end, de performances et de tests automatisés. L'accessibilité est devenue une part importante de mon travail : je veux que tout le monde puisse se servir de l'application, y compris au clavier et avec un lecteur d'écran.</p>
     <blockquote class="quote">
       <p data-i18n="quote">Le genre de projets où l'on vit plusieurs années avec son propre code, et où un mauvais choix technique se paie pendant des années.</p>
     </blockquote>
+  </section>
+
+  <section aria-labelledby="s-work">
+    <h2 class="label" id="s-work" data-i18n="workTitle">Ce que je fais, concrètement</h2>
+    <div class="stack">
+      <article class="entry">
+        <h3 data-i18n="a11yTitle">Accessibilité</h3>
+        <p class="lead" data-i18n="a11yBody">WCAG, ARIA, navigation au clavier, lecteurs d'écran. Je la traite dans le code et en amont : audits, tests automatisés dans la chaîne d'intégration, revues d'ergonomie avec l'équipe produit. C'est le domaine où je vais le plus loin.</p>
+        <p data-i18n="a11yBody2">Les outils automatiques ne voient qu'une partie des problèmes. Je vérifie ce qu'un lecteur d'écran annonce vraiment, et quand une règle de lint signale un faux positif, je m'appuie sur la spécification pour le montrer.</p>
+        <p data-i18n="a11yStandards">Référentiels pratiqués : WCAG 2.2 (niveau AA), WAI-ARIA et ARIA Authoring Practices, EN 301 549, RGAA 4.1.2. En veille : RGAA 5 et WCAG 3 (brouillon W3C).</p>
+      </article>
+      <article class="entry">
+        <h3 data-i18n="jsTitle">JavaScript sur la durée</h3>
+        <p class="lead" data-i18n="jsBody">J'écris et je maintiens du JavaScript depuis 2012. J'ai commencé quand la compatibilité entre navigateurs se faisait à la main, Internet Explorer 6 compris. Je m'appuie d'abord sur les standards du Web, aujourd'hui avec TypeScript, ReactJs et Vite. J'adopte un outil quand il règle un problème que j'ai vraiment.</p>
+      </article>
+      <article class="entry">
+        <h3 data-i18n="aiTitle">Le développement avec des agents IA</h3>
+        <p class="lead" data-i18n="aiBody">Je travaille tous les jours avec des agents de code : plusieurs sessions en parallèle, chacune sur sa copie du dépôt, pour corriger, tester ou relire. J'écris aussi ce qui les encadre : des skills partagés avec l'équipe (revue d'accessibilité sourcée, tests end to end, rédaction de tickets), des garde-fous automatiques, des règles de projet.</p>
+        <p data-i18n="aiBody2">Je gagne du temps, et je vérifie tout ce que les agents produisent. Un défaut se reproduit avant d'être corrigé, un correctif passe devant plusieurs agents vérificateurs, et rien de généré n'entre sans un test qui échoue avant et qui passe après.</p>
+      </article>
+    </div>
   </section>
 
   <section aria-labelledby="s-didyouknow">
@@ -748,8 +756,9 @@ footer { padding-block: 0 clamp(2.5rem, 6vw, 4rem); }
           <span data-i18n="dl2">L'acte européen sur l'accessibilité s'étend au privé : commerce en ligne, banque, transport, télécoms.</span>
         </li>
         <li>
-          <time class="date" datetime="2026-12" data-i18n="dl3Date">Déc. 2026</time>
-          <span data-i18n="dl3">Publication prévue du RGAA 5, aligné sur les WCAG 2.2 ; décret attendu en 2027.</span>
+          <!-- Pas de date : la DINUM annonce la publication sans jour fixé. -->
+          <span class="date">RGAA 5</span>
+          <span data-i18n="dl3">Nouvelle version du référentiel français, alignée sur les WCAG 2.2 et étendue aux applications mobiles.</span>
         </li>
         <li>
           <time class="date" datetime="2030-06" data-i18n="dl4Date">Juin 2030</time>
@@ -761,69 +770,50 @@ footer { padding-block: 0 clamp(2.5rem, 6vw, 4rem); }
     </div>
   </section>
 
-  <section aria-labelledby="s-work">
-    <h2 class="label" id="s-work" data-i18n="workTitle">Ce que je fais, concrètement</h2>
-    <div class="stack">
-      <article class="entry">
-        <h3 data-i18n="a11yTitle">Accessibilité</h3>
-        <p class="lead" data-i18n="a11yBody">WCAG, ARIA, navigation au clavier, lecteurs d'écran. Je la traite dans le code, mais surtout avant le code : audits, tests automatisés dans la chaîne d'intégration, revues d'ergonomie avec l'équipe produit. C'est la partie du métier où je vais le plus loin, et celle qui change le plus le résultat pour l'utilisateur.</p>
-        <p data-i18n="a11yBody2">Le travail utile commence là où les outils s'arrêtent : savoir ce qu'un lecteur d'écran annonce vraiment, et pouvoir contredire une règle de lint, spécification à l'appui, quand elle signale un faux positif.</p>
-        <p data-i18n="a11yStandards">Référentiels pratiqués : WCAG 2.2 (niveau AA), WAI-ARIA et ARIA Authoring Practices, EN 301 549, RGAA 4.1.2. En veille : RGAA 5 (publication annoncée fin 2026) et WCAG 3 (brouillon W3C).</p>
-      </article>
-      <article class="entry">
-        <h3 data-i18n="jsTitle">JavaScript sur la durée</h3>
-        <p class="lead" data-i18n="jsBody">Quatorze ans à écrire du JavaScript, et surtout à le maintenir. J'ai commencé quand la compatibilité navigateurs se faisait à la main, Internet Explorer 6 compris. J'ai vu passer assez de frameworks pour savoir ce qui reste : la plateforme. J'adopte un outil quand il règle un problème que j'ai vraiment.</p>
-      </article>
-      <article class="entry">
-        <h3 data-i18n="aiTitle">Le développement avec des agents IA</h3>
-        <p class="lead" data-i18n="aiBody">Je travaille tous les jours avec des agents de code : plusieurs sessions en parallèle, chacune sur sa copie du dépôt, pour corriger, tester ou relire. J'écris aussi ce qui les encadre : des skills partagés avec l'équipe (revue d'accessibilité sourcée, tests end to end, rédaction de tickets), des garde-fous automatiques, des règles de projet.</p>
-        <p data-i18n="aiBody2">Le temps gagné est réel, à condition de rester le juge. Un défaut se reproduit avant d'être corrigé, un correctif passe devant plusieurs agents vérificateurs, et rien de généré n'entre sans un test qui échoue avant et qui passe après.</p>
-      </article>
-    </div>
-  </section>
-
   <section aria-labelledby="s-career">
     <h2 class="label" id="s-career" data-i18n="careerTitle">Parcours</h2>
     <div class="stack">
       <article class="entry">
-        <span class="when">2010-2011</span>
-        <h3 data-i18n="c1Title">Missions .NET, chez les clients finaux</h3>
-        <p class="lead" data-i18n="c1Context">C#, WPF, Silverlight. Des applications métier livrées directement chez ceux qui allaient s'en servir.</p>
-        <p data-i18n="c1Focus">Premier constat qui ne m'a plus quitté : c'est l'interface qui décide si l'outil est utilisé, pas le moteur derrière.</p>
+        <span class="when">2009-2012</span>
+        <h3 data-i18n="c1Title">Titanium, développement .NET</h3>
+        <p class="lead" data-i18n="c1Context">Salarié de Titanium, société de services numériques (ESN) à Strasbourg. Développement en C#, WPF et Silverlight, d'abord en interne, puis en mission chez des clients comme Kuhn et Sirfull.</p>
+        <p data-i18n="c1Focus">J'en ai retenu qu'un outil n'est utilisé que si son interface est bien faite.</p>
       </article>
       <article class="entry">
         <span class="when">2012-2015</span>
-        <h3 data-i18n="c2Title">Ortho Clinical Diagnostics</h3>
-        <p class="lead" data-i18n="c2Context">Trois ans de développement web JavaScript dans le diagnostic médical, au sein de ce qui était alors une filiale de Johnson &amp; Johnson.</p>
-        <p data-i18n="c2Focus">La bascule définitive vers le front-end, dans un secteur où un écran mal compris n'est pas un détail.</p>
+        <h3 data-i18n="c2Title">Titanium, mission chez Ortho Clinical Diagnostics</h3>
+        <p class="lead" data-i18n="c2Context">Trois ans de développement web JavaScript dans le diagnostic médical, chez un client qui était alors une filiale de Johnson &amp; Johnson.</p>
+        <p data-i18n="c2Focus">C'est pendant cette mission que je suis passé au JavaScript et au front-end.</p>
       </article>
       <article class="entry">
         <span class="when" data-i18n="c3When">Depuis 2015</span>
         <h3 data-i18n="c3Title">Four J's Development Tools</h3>
-        <p class="lead" data-i18n="c3Context">Développement et évolution d'un client web utilisé au quotidien par des entreprises du monde entier, dans une équipe produit internationale, en anglais.</p>
-        <p data-i18n="c3Focus">Architecture front-end, performance, accessibilité. Onze ans sur la même base de code : mes décisions d'il y a cinq ans, je les recroise encore.</p>
+        <p class="lead" data-i18n="c3Context">Conception et développement d'un client web utilisé à l'international, au sein d'une équipe répartie sur plusieurs pays.</p>
+        <p data-i18n="c3Focus">Architecture front-end, performance, accessibilité. Je travaille sur la même base de code depuis 2015, et je retombe encore sur des décisions que j'ai prises il y a cinq ans.</p>
         <ul class="shifts">
           <li data-i18n="shift1">Migration de la chaîne de build vers Vite</li>
           <li data-i18n="shift2">Arrivée de TypeScript sur le code et les tests</li>
+          <li data-i18n="shift5">Introduction progressive de ReactJs</li>
           <li data-i18n="shift3">Refonte de la suite end to end, de Protractor vers TestCafe puis Playwright</li>
           <li data-i18n="shift4">L'accessibilité passée du correctif au critère produit</li>
         </ul>
       </article>
       <article class="entry">
-        <span class="when">2012</span>
+        <span class="when">2012 · 2026</span>
         <h3 data-i18n="eduTitle">Formation</h3>
-        <p data-i18n="eduBody">Ingénieur en informatique, Conservatoire National des Arts et Métiers, juin 2012. Formation ITII Alsace.</p>
+        <p data-i18n="eduBody">Diplôme d'ingénieur en informatique du Conservatoire National des Arts et Métiers, juin 2012, préparé en alternance avec l'ITII Alsace de 2009 à 2012.</p>
+        <p data-i18n="eduCert">Certificat ReactJS, programmation avancée (formation ORSYS, janvier 2026).</p>
       </article>
     </div>
   </section>
 
   <section aria-labelledby="s-skills">
     <h2 class="label" id="s-skills" data-i18n="skillsTitle">Compétences</h2>
-    <p class="section-intro" data-i18n="skillsIntro">Ce que j'utilise réellement, rangé par usage plutôt que par mot-clé.</p>
+    <p class="section-intro" data-i18n="skillsIntro">Ce que j'utilise dans mon travail.</p>
     <div class="grid2">
       <div class="skill">
-        <h3 data-i18n="sk1Title">Le socle</h3>
-        <p data-i18n="sk1Items">JavaScript, TypeScript, SCSS, APIs navigateur, standards du Web</p>
+        <h3>Front-end</h3>
+        <p data-i18n="sk1Items">JavaScript, TypeScript, ReactJs, SCSS, APIs navigateur, standards du Web</p>
       </div>
       <div class="skill">
         <h3 data-i18n="sk2Title">Accessibilité</h3>
@@ -845,24 +835,18 @@ footer { padding-block: 0 clamp(2.5rem, 6vw, 4rem); }
   </section>
 
   <section aria-labelledby="s-projects">
-    <h2 class="label" id="s-projects" data-i18n="projectsTitle">Projets</h2>
+    <h2 class="label" id="s-projects" data-i18n="projectsTitle">Projets personnels</h2>
     <article class="entry">
-      <span class="when">2026</span>
-      <h3 data-i18n="auditTitle">Un outil d'audit d'accessibilité</h3>
-      <p class="lead" data-i18n="auditBody">Une suite d'audit automatisée, écrite avec Playwright, qui parcourt un site et remonte ses défauts d'accessibilité sans configuration préalable : une vingtaine de modules d'analyse, près de soixante règles, et une séparation nette entre ce qui bloque vraiment un utilisateur et ce qui mérite un examen humain.</p>
-      <p data-i18n="auditBody2">Née d'un constat de terrain : les outils génériques produisent beaucoup de faux positifs, et passent à côté de ce qui gêne réellement à l'usage.</p>
-      <p class="aside-note" data-i18n="auditNote">Outil interne, non publié.</p>
-    </article>
-    <div class="aside">
-      <h3 data-i18n="web3Title">Une parenthèse Web3, 2021-2022</h3>
-      <p data-i18n="web3Body">Co-fondateur de deux collections NFT sur Solana, The Outfit et Gatsby Club, et accompagnement d'autres projets sur leur lancement : candy machine, storefront, mint. Autant une expérience d'entrepreneur que de développeur, dans un contexte où tout devait tenir le jour J. Chapitre clos.</p>
+      <span class="when">2021-2022</span>
+      <h3 data-i18n="web3Title">Une parenthèse Web3</h3>
+      <p class="lead" data-i18n="web3Body">Co-fondateur de deux collections NFT sur Solana, The Outfit et Gatsby Club, et accompagnement d'autres projets sur leur lancement : candy machine, storefront, mint. Autant une expérience d'entrepreneur que de développeur, dans un contexte où tout devait tenir le jour J.</p>
       <p class="project-links">
         <span data-i18n="stillOnline">Encore en ligne :</span>
         <a href="https://outfit-gold.vercel.app/#/" rel="noopener" target="_blank">The Outfit<span class="visually-hidden" data-i18n="newTab">ouvre un nouvel onglet</span></a>
         <a href="https://gatsby-club-market-7xmg2cb7b-fulgurus.vercel.app/" rel="noopener" target="_blank">Gatsby Club Market<span class="visually-hidden" data-i18n="newTab">ouvre un nouvel onglet</span></a>
         <a href="https://kiwinests-ol0ta7hf6-fulgurus.vercel.app/" rel="noopener" target="_blank">Kute Kiwi Nests<span class="visually-hidden" data-i18n="newTab">ouvre un nouvel onglet</span></a>
       </p>
-    </div>
+    </article>
   </section>
 
   <section aria-labelledby="s-offscreen">
@@ -872,7 +856,7 @@ footer { padding-block: 0 clamp(2.5rem, 6vw, 4rem); }
 
   <section aria-labelledby="s-contact">
     <h2 class="label" id="s-contact" data-i18n="contactTitle">Contact</h2>
-    <p data-i18n="contactBody">Basé à Strasbourg, habitué au travail avec une équipe répartie sur plusieurs pays. Si le sujet touche l'accessibilité, l'architecture front-end ou une base de code qui doit durer, écrivez-moi.</p>
+    <p data-i18n="contactBody">Je suis basé à Strasbourg et j'ai l'habitude de travailler avec une équipe répartie sur plusieurs pays. Pour me joindre, le plus simple est l'email ou LinkedIn.</p>
     <p data-i18n="contactGithub">L'essentiel de mon travail est propriétaire et n'apparaît donc pas sur GitHub, où l'on trouvera surtout mes projets personnels. Le compte andreas-brey porte les récents, Fulgurus les plus anciens.</p>
     <div class="links">
       <div id="mail-row">
@@ -902,7 +886,7 @@ footer { padding-block: 0 clamp(2.5rem, 6vw, 4rem); }
 
 <footer class="shell">
   <div class="colophon">
-    <p data-i18n="foot1">© 2026 Andréas Brey. Une page statique, sans traceur, sans cookie et sans requête vers un tiers. Écrite à la main, testée au clavier.</p>
+    <p data-i18n="foot1">© Andréas Brey. Une page statique, sans traceur, sans cookie et sans requête vers un tiers. Écrite à la main, testée au clavier.</p>
     <p class="readout" id="readout"></p>
     <p data-i18n="foot2">Composée en Atkinson Hyperlegible Next, dessinée pour la basse vision, et en DM Mono.</p>
   </div>
