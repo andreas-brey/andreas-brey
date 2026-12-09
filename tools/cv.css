@@ -44,6 +44,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 header { padding-top: 5mm; border-top: 2px solid var(--accent); }
 h1 { font-size: 27pt; line-height: 1.05; letter-spacing: -0.02em; }
 .role { margin-top: 1.5mm; font-size: 12pt; color: var(--accent); }
+.focus { font-size: 10.5pt; color: var(--accent); }
 .contact {
   margin-top: 1.5mm;
   font-family: var(--mono);
@@ -95,4 +96,6 @@ h3 { font-size: 11pt; line-height: 1.25; }
 .job li + li { margin-top: 0.6mm; }
 .job li::marker { color: var(--accent); }
 
-.note { margin-top: 1.5mm; color: var(--ink-muted); }
+/* Formation et langues : une ligne par élément. */
+section > p + p { margin-top: 1mm; }
+.nowrap { white-space: nowrap; }
