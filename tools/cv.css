@@ -68,7 +68,7 @@ h2 {
   color: var(--accent);
 }
 
-/* Expertises : une liste, mise en deux colonnes par la grille. */
+/* Compétences : une liste, mise en deux colonnes par la grille. */
 .skills { list-style: none; }
 .skills li {
   display: grid;
