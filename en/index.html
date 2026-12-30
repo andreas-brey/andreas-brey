@@ -280,7 +280,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .toolbar > :is(a, button):hover, .courses-btn:hover, .copy-btn:hover { color: var(--ink); border-color: var(--ink-muted); }
 
-/* ---------- Menu des autoformations ----------
+/* ---------- Menu des cours ----------
    Un bouton qui déplie une liste de liens, pas un role="menu" : on y circule
    avec Tab comme dans toute navigation. Le popover natif apporte l'état
    déplié, Échap et le clic à côté. */
@@ -295,7 +295,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .courses:has(:popover-open) .courses-btn::after { transform: translateY(25%) rotate(225deg); }
 .courses-panel {
-  width: 21rem;
+  width: 20.25rem;
   max-width: calc(100vw - 2 * var(--gutter));
   max-height: calc(100% - 1rem);
   scroll-padding-block: 2.75rem;
@@ -710,9 +710,9 @@ footer { padding-block: 0 clamp(2.5rem, 6vw, 4rem); }
 <header class="shell topbar">
   <div class="toolbar" id="toolbar" hidden>
     <nav class="courses" id="courses" aria-labelledby="courses-btn">
-      <button type="button" class="courses-btn" id="courses-btn" popovertarget="courses-panel" data-i18n="coursesLabel">My self-study courses</button>
+      <button type="button" class="courses-btn" id="courses-btn" popovertarget="courses-panel" data-i18n="coursesLabel">My courses</button>
       <div class="courses-panel" id="courses-panel" popover>
-        <p class="courses-note" data-i18n="coursesNote">Slide courses, in French.</p>
+        <p class="courses-note" data-i18n="coursesNote">Put together to go deeper, in French.</p>
         <!-- Une ligne par cours déjà en ligne : ajouter la sienne en publiant le cours. -->
         <ul>
           <li><a href="/autoformation-accessibilite/" hreflang="fr" data-i18n="courseA11y">Digital accessibility (WAS, RGAA)</a></li>
@@ -1032,7 +1032,7 @@ footer { padding-block: 0 clamp(2.5rem, 6vw, 4rem); }
 
   darkQuery.addEventListener("change", () => { paintTheme(); paintReadout(); });
 
-  /* ------------------------- Menu des autoformations -------------------------
+  /* ------------------------- Menu des cours -------------------------
      Le popover natif fait le reste : ici on le referme seulement quand le focus
      en sort, pour qu'il ne couvre pas l'élément qui le reçoit. */
   const courses = document.getElementById("courses");
