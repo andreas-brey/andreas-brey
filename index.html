@@ -315,12 +315,11 @@ a:hover { text-decoration-thickness: 2px; }
     margin: 0.5rem 0;
   }
 }
-/* Écran étroit : le menu prend sa propre ligne, dont la hauteur est réservée
-   comme celle de la barre. */
+/* Écran étroit : les trois boutons se partagent la ligne. */
 @media (max-width: 29rem) {
-  .topbar { min-height: calc(var(--toolbar-h) + 3.25rem); }
-  .toolbar { justify-content: flex-start; }
-  .courses { flex-basis: 100%; }
+  .toolbar > * { flex: 1 1 auto; }
+  .courses-btn { width: 100%; }
+  .toolbar > :is(a, button), .courses-btn { justify-content: center; padding-inline: 0.25rem; letter-spacing: 0; }
 }
 .courses-note { margin-bottom: 0.75rem; font-size: 0.875rem; color: var(--ink-muted); }
 .courses-panel ul { margin: 0; padding: 0; list-style: none; }

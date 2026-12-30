@@ -4190,7 +4190,14 @@ Pour choisir, le registre officiel indique avec quelles versions de Vite et de R
     // A slide scrolls when it is zoomed, or when the reader spaces the text out: the view then takes the keyboard focus.
     if (scrolls()) view.tabIndex = 0;
     else if (document.activeElement !== view) view.removeAttribute('tabindex');
+    setTouch();
   }
+
+  // A finger turns the slides, except where there is something to pan: a slide larger than the view, a pinched page.
+  // Without touch-action, the browser takes the move for a scroll and cancels it.
+  function pans() { return scrolls() || (window.visualViewport && window.visualViewport.scale > 1.01); }
+  function setTouch() { view.style.touchAction = pans() ? '' : 'pinch-zoom'; }
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', setTouch);
 
   function renderNotes() {
     if (notes.hidden) return;
@@ -4316,12 +4323,15 @@ Pour choisir, le registre officiel indique avec quelles versions de Vite et de R
     if (step) show(current + step, true, true);
   }, { passive: true });
 
-  var startX = null;
-  view.addEventListener('pointerdown', function (e) { startX = e.pointerType === 'mouse' || wide ? null : e.clientX; });
+  var touch = null;
+  view.addEventListener('pointerdown', function (e) { touch = e.pointerType === 'mouse' || !e.isPrimary || pans() ? null : e; });
+  view.addEventListener('pointercancel', function () { touch = null; });
   view.addEventListener('pointerup', function (e) {
-    if (startX === null) return;
-    var dx = e.clientX - startX; startX = null;
-    if (Math.abs(dx) > 60) show(current + (dx < 0 ? 1 : -1));
+    if (!touch) return;
+    var dx = e.clientX - touch.clientX, dy = e.clientY - touch.clientY;
+    var move = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+    touch = null;
+    if (Math.abs(move) > 50) show(current + (move < 0 ? 1 : -1));
   });
 
   fit();
