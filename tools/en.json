@@ -2,6 +2,10 @@
   "text": {
     "skip": "Skip to main content",
     "langLabel": "Français",
+    "coursesLabel": "My self-study courses",
+    "coursesNote": "Slide courses, in French.",
+    "courseA11y": "Digital accessibility (WAS, RGAA)",
+    "courseFullstack": "Full stack engineer",
     "role": "Senior front-end engineer, accessibility and agentic development",
     "place": "Strasbourg, eastern France",
     "tagline": "I keep web applications evolving without starting from scratch, and I make them accessible and fast. I use AI agents every day, and nothing they produce goes in without a test.",

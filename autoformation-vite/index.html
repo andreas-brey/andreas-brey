@@ -339,13 +339,17 @@ html, body { margin: 0; height: 100%; }
 body { background: #0b141a; display: flex; flex-direction: column; overflow: hidden; counter-reset: none; }
 #stage > section h1, #stage > section h2, #stage > section h3, #stage > section p, #stage > section ul, #stage > section ol, #stage > section li, #stage > section table { margin: 0; }
 #stage > section ul:not([class]), #stage > section ol:not([class]) { padding-left: 36px; }
-#stage > section { width: 1920px; height: 1080px; position: absolute; inset: 0; }
+#stage > section { width: 1920px; min-height: 1080px; position: absolute; inset: 0 auto auto 0; }
+/* With wider text spacing a two-line footer grows downwards, not over the text above it. */
+#stage .foot { max-height: 72px; align-items: safe center; }
 #stage > section[hidden] { display: none !important; }
 #stage > section:focus { outline: none; }
 aside { display: none; }
 .pnum::after { content: none; }
-#view { flex: 1; position: relative; min-height: 0; }
-#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; box-shadow: 0 8px 40px rgba(0,0,0,.5); }
+#view { flex: 1; position: relative; min-height: 0; overflow: auto; isolation: isolate; }
+#view:focus-visible { outline: 3px solid var(--fj-p-80); outline-offset: -3px; }
+/* Below its parent, so that the slide never covers the focus outline of the view. */
+#stage { z-index: -1; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; box-shadow: 0 8px 40px rgba(0,0,0,.5); }
 #bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 14px; background: var(--fj-p-110); color: var(--fj-p-10); font: 15px/1.3 var(--font-body); border-top: 1px solid #1d3442; }
 #bar button, #bar select { font: inherit; color: var(--fj-p-10); background: var(--fj-p-100); border: 1px solid var(--fj-p-80); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
 #bar button:hover, #bar select:hover { background: var(--fj-p-90); }
@@ -353,6 +357,7 @@ aside { display: none; }
 #bar button[aria-pressed="true"] { background: var(--fj-p-80); }
 #pos { min-width: 7ch; text-align: center; font-family: var(--font-mono); }
 #bar .grow { flex: 1; }
+#bar .zoom { white-space: nowrap; }
 #bar .keys { color: var(--fj-n-40); font-size: 13px; }
 #notes { height: 32vh; overflow: auto; box-sizing: border-box; padding: 14px 20px; background: var(--fj-p-10); color: var(--fj-p-100); font: 17px/1.55 var(--font-body); border-top: 3px solid var(--fj-p-80); white-space: pre-wrap; }
 #notes[hidden] { display: none; }
@@ -360,11 +365,17 @@ aside { display: none; }
 #notes a { color: var(--fj-p-90); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .in { animation: none !important; } }
-@media (max-width: 700px) { #bar .keys { display: none; } #bar { gap: 6px; padding: 6px 8px; } }
+@media (max-width: 700px) {
+  #bar .keys, #bar .grow { display: none; }
+  #bar { gap: 6px; padding: 6px 8px; }
+  #bar button, #bar select { padding: 6px 8px; }
+  #part { flex: 1 1 8rem; min-width: 0; }
+}
 @media print {
   @page { size: 1920px 1080px; margin: 0; }
   html, body { height: auto; overflow: visible; background: none; display: block; }
   #bar, #notes, #live { display: none !important; }
+  #view { overflow: visible; }
   #view, #stage { position: static; transform: none !important; box-shadow: none; width: auto; height: auto; }
   #stage > section, #stage > section[hidden] { display: flex !important; position: relative; break-after: page; }
   .in { animation: none !important; }
@@ -4127,15 +4138,16 @@ Pour choisir, le registre officiel indique avec quelles versions de Vite et de R
 </main>
 <div id="notes" role="region" aria-label="Notes de la slide" hidden></div>
 <nav id="bar" aria-label="Navigation du cours">
-<button type="button" id="prev" aria-label="Slide précédente" title="Slide précédente (flèche gauche)">‹</button>
+<button type="button" id="prev" aria-label="Slide précédente" title="Slide précédente (flèche gauche ou Page préc.)">‹</button>
 <span id="pos" aria-hidden="true"></span>
-<button type="button" id="next" aria-label="Slide suivante" title="Slide suivante (flèche droite)">›</button>
+<button type="button" id="next" aria-label="Slide suivante" title="Slide suivante (flèche droite ou Page suiv.)">›</button>
 <label for="part" class="sr-only">Aller à la partie</label>
 <select id="part"><option value="0">Ouverture</option><option value="5">01 · Comprendre Vite</option><option value="20">02 · Premier projet</option><option value="34">03 · Le serveur de développement</option><option value="51">04 · Le remplacement à chaud (HMR)</option><option value="65">05 · TypeScript, CSS et ressources</option><option value="90">06 · Configurer</option><option value="115">07 · Le build de production</option><option value="140">08 · Les plugins</option><option value="165">09 · Frameworks, tests et outillage</option><option value="180">10 · Bibliothèques, backend, SSR et environnements</option><option value="202">11 · Performance, dépannage et migration</option><option value="220">12 · Mettre en pratique</option></select>
-<button type="button" id="notes-btn" aria-pressed="false" title="Notes (N)">Notes</button>
-<button type="button" id="full" title="Plein écran (F)">Plein écran</button>
+<span class="zoom"><label for="zoom">Zoom</label> <select id="zoom" autocomplete="off"><option value="1">100 %</option><option value="1.25">125 %</option><option value="1.5">150 %</option><option value="2">200 %</option><option value="3">300 %</option><option value="4">400 %</option></select></span>
+<button type="button" id="notes-btn" aria-pressed="false">Notes</button>
+<button type="button" id="full">Plein écran</button>
 <span class="grow"></span>
-<span class="keys" aria-hidden="true">Flèches, Début et Fin pour naviguer · N : notes · F : plein écran · Ctrl+P : PDF</span>
+<span class="keys" aria-hidden="true">Flèches, Début et Fin pour naviguer · Ctrl+P : PDF</span>
 </nav>
 <p id="live" class="sr-only" aria-live="polite"></p>
 <script>
@@ -4149,6 +4161,7 @@ Pour choisir, le registre officiel indique avec quelles versions de Vite et de R
   var part = document.getElementById('part');
   var notes = document.getElementById('notes');
   var notesBtn = document.getElementById('notes-btn');
+  var zoom = document.getElementById('zoom');
   var current = 0;
   var partStarts = Array.prototype.map.call(part.options, function (o) { return Number(o.value); });
   var idPattern = new RegExp('(^|[^\\w-])(' + ids.slice().sort(function (a, b) { return b.length - a.length; }).join('|') + ')(?![\\w-])', 'g');
@@ -4156,12 +4169,17 @@ Pour choisir, le registre officiel indique avec quelles versions de Vite et de R
   function escapeHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function titleOf(s) { var h = s.querySelector('h1, h2'); return h ? h.textContent.trim() : s.id; }
 
+  var wide = false;
   function fit() {
-    var w = view.clientWidth, h = view.clientHeight;
-    var k = Math.min(w / 1920, h / 1080);
+    // The scale comes from the outer size: the scrollbars must not change it.
+    var k = Math.min(view.offsetWidth / 1920, view.offsetHeight / 1080) * Number(zoom.value);
+    wide = 1920 * k > view.offsetWidth + 1;
     stage.style.transform = 'scale(' + k + ')';
-    stage.style.left = Math.round((w - 1920 * k) / 2) + 'px';
-    stage.style.top = Math.round((h - 1080 * k) / 2) + 'px';
+    stage.style.left = Math.max(0, Math.round((view.clientWidth - 1920 * k) / 2)) + 'px';
+    stage.style.top = Math.max(0, Math.round((view.clientHeight - 1080 * k) / 2)) + 'px';
+    // A slide scrolls when it is zoomed, or when the reader spaces the text out: the view then takes the keyboard focus.
+    if (view.scrollHeight > view.clientHeight || view.scrollWidth > view.clientWidth) view.tabIndex = 0;
+    else if (document.activeElement !== view) view.removeAttribute('tabindex');
   }
 
   function renderNotes() {
@@ -4178,6 +4196,7 @@ Pour choisir, le registre officiel indique avec quelles versions de Vite et de R
     slides[current].hidden = true;
     current = i;
     slides[i].hidden = false;
+    view.scrollTo(0, 0);
     slides[i].setAttribute('aria-label', (i + 1) + ' sur ' + slides.length);
     pos.textContent = (i + 1) + ' / ' + slides.length;
     var p = 0;
@@ -4206,15 +4225,21 @@ Pour choisir, le registre officiel indique avec quelles versions de Vite et de R
   document.getElementById('next').addEventListener('click', function () { show(current + 1); });
   document.getElementById('full').addEventListener('click', toggleFullscreen);
   notesBtn.addEventListener('click', toggleNotes);
-  part.addEventListener('change', function () { show(Number(part.value)); slides[current].focus(); });
+  zoom.addEventListener('change', function () { view.scrollTo(0, 0); fit(); });
+  part.addEventListener('change', function () { show(Number(part.value)); });
   window.addEventListener('hashchange', function () { show(fromHash()); });
   window.addEventListener('resize', fit);
-  if (window.ResizeObserver) new ResizeObserver(fit).observe(view);
+  if (window.ResizeObserver) {
+    var observer = new ResizeObserver(fit);
+    [view].concat(slides).forEach(function (el) { observer.observe(el); });
+  }
 
   document.addEventListener('keydown', function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     var t = e.target, tag = t && t.tagName;
-    if (tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
+    var sideways = e.key === 'ArrowLeft' || e.key === 'ArrowRight';
+    if ((tag === 'SELECT' && !sideways) || tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (sideways && wide && view.contains(t)) return;
     var onControl = tag === 'BUTTON' || tag === 'A';
     switch (e.key) {
       case 'ArrowRight': case 'PageDown': show(current + 1); break;
@@ -4222,15 +4247,13 @@ Pour choisir, le registre officiel indique avec quelles versions de Vite et de R
       case ' ': if (onControl) return; show(current + (e.shiftKey ? -1 : 1)); break;
       case 'Home': show(0); break;
       case 'End': show(slides.length - 1); break;
-      case 'n': case 'N': toggleNotes(); break;
-      case 'f': case 'F': toggleFullscreen(); break;
       default: return;
     }
     e.preventDefault();
   });
 
   var startX = null;
-  view.addEventListener('pointerdown', function (e) { startX = e.pointerType === 'mouse' ? null : e.clientX; });
+  view.addEventListener('pointerdown', function (e) { startX = e.pointerType === 'mouse' || wide ? null : e.clientX; });
   view.addEventListener('pointerup', function (e) {
     if (startX === null) return;
     var dx = e.clientX - startX; startX = null;

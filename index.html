@@ -261,7 +261,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Le lien de langue a l'allure des boutons : il change de page, le thème
    change d'état, mais les deux se rangent côte à côte. */
-.toolbar :is(a, button), .copy-btn {
+.toolbar > :is(a, button), .courses-btn, .copy-btn {
   display: inline-flex;
   align-items: center;
   font: inherit;
@@ -277,7 +277,55 @@ a:hover { text-decoration-thickness: 2px; }
   text-decoration: none;
   cursor: pointer;
 }
-.toolbar :is(a, button):hover, .copy-btn:hover { color: var(--ink); border-color: var(--ink-muted); }
+.toolbar > :is(a, button):hover, .courses-btn:hover, .copy-btn:hover { color: var(--ink); border-color: var(--ink-muted); }
+
+/* ---------- Menu des autoformations ----------
+   Un bouton qui déplie une liste de liens, pas un role="menu" : on y circule
+   avec Tab comme dans toute navigation. Le popover natif apporte l'état
+   déplié, Échap et le clic à côté. */
+.courses-btn { anchor-name: --courses-btn; }
+.courses-btn::after {
+  content: "";
+  width: 0.4rem; height: 0.4rem;
+  margin-inline-start: 0.6rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-25%) rotate(45deg);
+}
+.courses:has(:popover-open) .courses-btn::after { transform: translateY(25%) rotate(225deg); }
+.courses-panel {
+  width: 21rem;
+  max-width: calc(100vw - 2 * var(--gutter));
+  max-height: calc(100% - 1rem);
+  scroll-padding-block: 2.75rem;
+  padding: 1rem 1.25rem;
+  overflow: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+/* Sans positionnement par ancre, le panneau reste centré dans la fenêtre. */
+@supports (position-area: block-end) {
+  .courses-panel {
+    position-anchor: --courses-btn;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-inline;
+    inset: auto;
+    margin: 0.5rem 0;
+  }
+}
+/* Écran étroit : le menu prend sa propre ligne, dont la hauteur est réservée
+   comme celle de la barre. */
+@media (max-width: 29rem) {
+  .topbar { min-height: calc(var(--toolbar-h) + 3.25rem); }
+  .toolbar { justify-content: flex-start; }
+  .courses { flex-basis: 100%; }
+}
+.courses-note { margin-bottom: 0.75rem; font-size: 0.875rem; color: var(--ink-muted); }
+.courses-panel ul { margin: 0; padding: 0; list-style: none; }
+.courses-panel li { border-top: 1px solid var(--rule); }
+.courses-panel li a { display: flex; align-items: center; min-height: 2.75rem; padding-block: 0.4rem; }
 
 /* ---------- En-tête ---------- */
 .masthead {
@@ -660,6 +708,21 @@ footer { padding-block: 0 clamp(2.5rem, 6vw, 4rem); }
 
 <header class="shell topbar">
   <div class="toolbar" id="toolbar" hidden>
+    <nav class="courses" id="courses" aria-labelledby="courses-btn">
+      <button type="button" class="courses-btn" id="courses-btn" popovertarget="courses-panel" data-i18n="coursesLabel">Mes autoformations</button>
+      <div class="courses-panel" id="courses-panel" popover>
+        <p class="courses-note" data-i18n="coursesNote">Des cours sous forme de slides, en français.</p>
+        <!-- Une ligne par cours déjà en ligne : ajouter la sienne en publiant le cours. -->
+        <ul>
+          <li><a href="/autoformation-accessibilite/" hreflang="fr" data-i18n="courseA11y">Accessibilité numérique (WAS, RGAA)</a></li>
+          <li><a href="/autoformation-javascript/" hreflang="fr">JavaScript</a></li>
+          <li><a href="/autoformation-typescript/" hreflang="fr">TypeScript</a></li>
+          <li><a href="/autoformation-react/" hreflang="fr">React</a></li>
+          <li><a href="/autoformation-vite/" hreflang="fr">Vite</a></li>
+          <li><a href="/autoformation-fullstack/" hreflang="fr" data-i18n="courseFullstack">Ingénieur full stack</a></li>
+        </ul>
+      </div>
+    </nav>
     <a href="/en/" hreflang="en" lang="en" data-i18n="langLabel">English</a>
     <button type="button" id="theme-btn"></button>
   </div>
@@ -966,6 +1029,16 @@ footer { padding-block: 0 clamp(2.5rem, 6vw, 4rem); }
   });
 
   darkQuery.addEventListener("change", () => { paintTheme(); paintReadout(); });
+
+  /* ------------------------- Menu des autoformations -------------------------
+     Le popover natif fait le reste : ici on le referme seulement quand le focus
+     en sort, pour qu'il ne couvre pas l'élément qui le reçoit. */
+  const courses = document.getElementById("courses");
+  courses.addEventListener("focusout", event => {
+    if (event.relatedTarget && !courses.contains(event.relatedTarget)) {
+      document.getElementById("courses-panel").hidePopover?.();
+    }
+  });
 
   /* --------------------------- Relevé de contraste ---------------------------
      Rien n'est codé en dur : on lit les couleurs réellement appliquées par le
