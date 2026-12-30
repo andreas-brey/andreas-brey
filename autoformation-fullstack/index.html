@@ -351,12 +351,16 @@ aside { display: none; }
 /* Below its parent, so that the slide never covers the focus outline of the view. */
 #stage { z-index: -1; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; box-shadow: 0 8px 40px rgba(0,0,0,.5); }
 #bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 14px; background: var(--fj-p-110); color: var(--fj-p-10); font: 15px/1.3 var(--font-body); border-top: 1px solid #1d3442; }
-#bar button, #bar select { font: inherit; color: var(--fj-p-10); background: var(--fj-p-100); border: 1px solid var(--fj-p-80); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
-#bar button:hover, #bar select:hover { background: var(--fj-p-90); }
-#bar button:focus-visible, #bar select:focus-visible, #notes a:focus-visible { outline: 3px solid var(--fj-t-40); outline-offset: 2px; }
+#bar button, #bar select, #bar a { font: inherit; color: var(--fj-p-10); background: var(--fj-p-100); border: 1px solid var(--fj-p-80); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+#bar button:hover, #bar select:hover, #bar a:hover { background: var(--fj-p-90); }
+#bar button:focus-visible, #bar select:focus-visible, #bar a:focus-visible, #notes a:focus-visible { outline: 3px solid var(--fj-t-40); outline-offset: 2px; }
 #bar button[aria-pressed="true"] { background: var(--fj-p-80); }
+#home { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; text-decoration: none; white-space: nowrap; }
+#home svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; }
 #pos { min-width: 7ch; text-align: center; font-family: var(--font-mono); }
 #bar .grow { flex: 1; }
+/* The list gives up its width first, so that the bar stays on one line. */
+#part { flex: 99 1 8rem; min-width: 0; max-width: max-content; }
 #bar .zoom { white-space: nowrap; }
 #bar .keys { color: var(--fj-n-40); font-size: 13px; }
 #notes { height: 32vh; overflow: auto; box-sizing: border-box; padding: 14px 20px; background: var(--fj-p-10); color: var(--fj-p-100); font: 17px/1.55 var(--font-body); border-top: 3px solid var(--fj-p-80); white-space: pre-wrap; }
@@ -365,11 +369,13 @@ aside { display: none; }
 #notes a { color: var(--fj-p-90); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .in { animation: none !important; } }
+@media (max-width: 1279px) { #bar .keys, #bar .grow { display: none; } }
 @media (max-width: 700px) {
-  #bar .keys, #bar .grow { display: none; }
   #bar { gap: 6px; padding: 6px 8px; }
-  #bar button, #bar select { padding: 6px 8px; }
-  #part { flex: 1 1 8rem; min-width: 0; }
+  #bar button, #bar select, #bar a { padding: 6px 8px; }
+  #home { margin-right: 0; }
+  #home span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #part { flex-basis: 6rem; max-width: none; }
 }
 @media print {
   @page { size: 1920px 1080px; margin: 0; }
@@ -7681,6 +7687,7 @@ $ curl localhost:3607/orders/7/total<br>
 </main>
 <div id="notes" role="region" aria-label="Notes de la slide" hidden></div>
 <nav id="bar" aria-label="Navigation du cours">
+<a id="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5"/></svg> <span>Retour au site</span></a>
 <button type="button" id="prev" aria-label="Slide précédente" title="Slide précédente (flèche gauche ou Page préc.)">‹</button>
 <span id="pos" aria-hidden="true"></span>
 <button type="button" id="next" aria-label="Slide suivante" title="Slide suivante (flèche droite ou Page suiv.)">›</button>
@@ -7764,6 +7771,9 @@ $ curl localhost:3607/orders/7/total<br>
     else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
   }
 
+  // A reader who came from the English page goes back to it.
+  var home = document.getElementById('home');
+  if (home && document.referrer.indexOf(location.origin + '/en/') === 0) home.href = '/en/';
   document.getElementById('prev').addEventListener('click', function () { show(current - 1); });
   document.getElementById('next').addEventListener('click', function () { show(current + 1); });
   document.getElementById('full').addEventListener('click', toggleFullscreen);
