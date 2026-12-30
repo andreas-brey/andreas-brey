@@ -339,13 +339,15 @@ aside { display: none; }
 /* Below its parent, so that the slide never covers the focus outline of the view. */
 #stage { z-index: -1; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; box-shadow: 0 8px 40px rgba(0,0,0,.5); }
 #bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 14px; background: var(--fj-p-110); color: var(--fj-p-10); font: 15px/1.3 var(--font-body); border-top: 1px solid #1d3442; }
-#bar button, #bar select, #bar a { font: inherit; color: var(--fj-p-10); background: var(--fj-p-100); border: 1px solid var(--fj-p-80); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
-#bar button:hover, #bar select:hover, #bar a:hover { background: var(--fj-p-90); }
-#bar button:focus-visible, #bar select:focus-visible, #bar a:focus-visible, #notes a:focus-visible { outline: 3px solid var(--fj-t-40); outline-offset: 2px; }
+#bar button, #bar select, #bar input, #bar a { font: inherit; color: var(--fj-p-10); background: var(--fj-p-100); border: 1px solid var(--fj-p-80); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+#bar button:hover, #bar select:hover, #bar input:hover, #bar a:hover { background: var(--fj-p-90); }
+#bar button:focus-visible, #bar select:focus-visible, #bar input:focus-visible, #bar a:focus-visible, #notes a:focus-visible { outline: 3px solid var(--fj-t-40); outline-offset: 2px; }
 #bar button[aria-pressed="true"] { background: var(--fj-p-80); }
 #home { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; text-decoration: none; white-space: nowrap; }
 #home svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; }
-#pos { min-width: 7ch; text-align: center; font-family: var(--font-mono); }
+#pos { font-family: var(--font-mono); white-space: nowrap; }
+/* 16px: under that size, iOS zooms the page when the field takes the focus. */
+#bar #num { box-sizing: content-box; width: 3ch; height: 19.5px; padding: 6px; border-color: var(--fj-n-40); font: 16px/1.2 var(--font-mono); text-align: center; cursor: text; }
 #bar .grow { flex: 1; }
 /* The list gives up its width first, so that the bar stays on one line. */
 #part { flex: 99 1 8rem; min-width: 0; max-width: max-content; }
@@ -363,7 +365,7 @@ aside { display: none; }
   #bar button, #bar select, #bar a { padding: 6px 8px; }
   #home { margin-right: 0; }
   #home span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  #part { flex-basis: 6rem; max-width: none; }
+  #part { flex-basis: 5rem; max-width: none; }
 }
 @media print {
   @page { size: 1920px 1080px; margin: 0; }
@@ -4006,7 +4008,7 @@ aside { display: none; }
 <nav id="bar" aria-label="Navigation du cours">
 <a id="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5"/></svg> <span>Retour au site</span></a>
 <button type="button" id="prev" aria-label="Slide précédente" title="Slide précédente (flèche gauche ou Page préc.)">‹</button>
-<span id="pos" aria-hidden="true"></span>
+<span id="pos"><input id="num" type="text" inputmode="numeric" enterkeyhint="go" autocomplete="off" aria-label="Numéro de slide, sur 343" title="Taper un numéro, puis Entrée"> <span aria-hidden="true">/ 343</span></span>
 <button type="button" id="next" aria-label="Slide suivante" title="Slide suivante (flèche droite ou Page suiv.)">›</button>
 <label for="part" class="sr-only">Aller à la partie</label>
 <select id="part"><option value="0">Ouverture</option><option value="5">01 · Découvrir TypeScript</option><option value="26">02 · Les types du quotidien</option><option value="52">03 · Le narrowing</option><option value="73">04 · Les fonctions</option><option value="94">05 · Objets, tableaux et tuples</option><option value="116">06 · Les classes</option><option value="139">07 · Les génériques</option><option value="160">08 · Créer des types à partir de types</option><option value="188">09 · Le système de types en profondeur</option><option value="209">10 · Modules et fichiers de déclaration</option><option value="234">11 · Configurer et compiler</option><option value="262">12 · Asynchrone, DOM et JavaScript moderne</option><option value="285">13 · JavaScript typé et migration</option><option value="304">14 · Qualité : lint, tests et conventions</option><option value="325">15 · Mettre en pratique</option></select>
@@ -4014,7 +4016,7 @@ aside { display: none; }
 <button type="button" id="notes-btn" aria-pressed="false">Notes</button>
 <button type="button" id="full">Plein écran</button>
 <span class="grow"></span>
-<span class="keys" aria-hidden="true">Flèches, Début et Fin pour naviguer · Ctrl+P : PDF</span>
+<span class="keys" aria-hidden="true">Flèches, molette, Début, Fin · Ctrl+P : PDF</span>
 </nav>
 <p id="live" class="sr-only" aria-live="polite"></p>
 <script>
@@ -4023,7 +4025,7 @@ aside { display: none; }
   var ids = slides.map(function (s) { return s.id; });
   var stage = document.getElementById('stage');
   var view = document.getElementById('view');
-  var pos = document.getElementById('pos');
+  var num = document.getElementById('num');
   var live = document.getElementById('live');
   var part = document.getElementById('part');
   var notes = document.getElementById('notes');
@@ -4037,6 +4039,7 @@ aside { display: none; }
   function titleOf(s) { var h = s.querySelector('h1, h2'); return h ? h.textContent.trim() : s.id; }
 
   var wide = false;
+  function scrolls() { return view.scrollHeight > view.clientHeight || view.scrollWidth > view.clientWidth; }
   function fit() {
     // The scale comes from the outer size: the scrollbars must not change it.
     var k = Math.min(view.offsetWidth / 1920, view.offsetHeight / 1080) * Number(zoom.value);
@@ -4045,7 +4048,7 @@ aside { display: none; }
     stage.style.left = Math.max(0, Math.round((view.clientWidth - 1920 * k) / 2)) + 'px';
     stage.style.top = Math.max(0, Math.round((view.clientHeight - 1080 * k) / 2)) + 'px';
     // A slide scrolls when it is zoomed, or when the reader spaces the text out: the view then takes the keyboard focus.
-    if (view.scrollHeight > view.clientHeight || view.scrollWidth > view.clientWidth) view.tabIndex = 0;
+    if (scrolls()) view.tabIndex = 0;
     else if (document.activeElement !== view) view.removeAttribute('tabindex');
   }
 
@@ -4058,23 +4061,38 @@ aside { display: none; }
     notes.scrollTop = 0;
   }
 
-  function show(i, announce) {
+  // The address and the announcement of the current slide. A fast wheel waits for the last slide.
+  var settling;
+  function settle(announce) {
+    var s = slides[current];
+    if (location.hash.slice(1) !== s.id) history.replaceState(null, '', '#' + s.id);
+    if (announce !== false) live.textContent = 'Slide ' + (current + 1) + ' sur ' + slides.length + ' : ' + titleOf(s);
+  }
+
+  function show(i, announce, fast) {
     i = Math.max(0, Math.min(slides.length - 1, i));
     slides[current].hidden = true;
     current = i;
     slides[i].hidden = false;
     view.scrollTo(0, 0);
     slides[i].setAttribute('aria-label', (i + 1) + ' sur ' + slides.length);
-    pos.textContent = (i + 1) + ' / ' + slides.length;
+    num.value = i + 1;
+    if (document.activeElement === num) num.select();
     var p = 0;
     for (var k = 0; k < partStarts.length; k++) if (partStarts[k] <= i) p = k;
     part.selectedIndex = p;
-    if (location.hash.slice(1) !== slides[i].id) history.replaceState(null, '', '#' + slides[i].id);
-    if (announce !== false) live.textContent = 'Slide ' + (i + 1) + ' sur ' + slides.length + ' : ' + titleOf(slides[i]);
+    clearTimeout(settling);
+    if (fast) settling = setTimeout(settle, 250);
+    else settle(announce);
     renderNotes();
   }
 
   function fromHash() { var i = ids.indexOf(decodeURIComponent(location.hash.slice(1))); return i < 0 ? 0 : i; }
+
+  // Not the change event: Firefox does not fire it when the same number is typed again.
+  function goToNumber() {
+    if (num.value !== String(current + 1)) show(/^\s*\d+\s*$/.test(num.value) ? Number(num.value) - 1 : current);
+  }
 
   function toggleNotes() {
     notes.hidden = !notes.hidden;
@@ -4097,6 +4115,9 @@ aside { display: none; }
   notesBtn.addEventListener('click', toggleNotes);
   zoom.addEventListener('change', function () { view.scrollTo(0, 0); fit(); });
   part.addEventListener('change', function () { show(Number(part.value)); });
+  num.addEventListener('focus', function () { num.select(); });
+  // Leaving the field counts as Enter: phone number pads often have no such key.
+  num.addEventListener('blur', goToNumber);
   window.addEventListener('hashchange', function () { show(fromHash()); });
   window.addEventListener('resize', fit);
   if (window.ResizeObserver) {
@@ -4108,7 +4129,17 @@ aside { display: none; }
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     var t = e.target, tag = t && t.tagName;
     var sideways = e.key === 'ArrowLeft' || e.key === 'ArrowRight';
-    if ((tag === 'SELECT' && !sideways) || tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (tag === 'SELECT' && !sideways) return;
+    if (t === num) {
+      if (e.key === 'Escape') { num.value = current + 1; num.select(); }
+      if (e.key === 'Enter') {
+        goToNumber();
+        // Closes the on-screen keyboard, which would cover the slide.
+        if (window.matchMedia('(pointer: coarse)').matches) num.blur();
+      }
+      // The arrows change slide from here too, unless a number is being typed.
+      if (num.value !== String(current + 1) || !(sideways || e.key === 'PageDown' || e.key === 'PageUp')) return;
+    }
     if (sideways && wide && view.contains(t)) return;
     var onControl = tag === 'BUTTON' || tag === 'A';
     switch (e.key) {
@@ -4121,6 +4152,29 @@ aside { display: none; }
     }
     e.preventDefault();
   });
+
+  // One notch of a mouse wheel is one slide. A touchpad sends many small moves instead: its gesture turns one slide
+  // at once, then one more every 300 pixels. A slide larger than the view scrolls as usual.
+  var notch = 0, wheelSum = 0, wheelTime = -1000;
+  view.addEventListener('wheel', function (e) {
+    if (e.ctrlKey || e.shiftKey || !e.deltaY || scrolls()) return;
+    var dy = e.deltaY * [1, 33, 800][e.deltaMode], ticks = Math.abs(e.wheelDeltaY || 0), step;
+    var start = e.timeStamp - wheelTime > 200;
+    wheelTime = e.timeStamp;
+    // The size of a notch depends on the browser and on the screen scale, so the first move of the gesture gives it.
+    // A touchpad starts with a small move, and its wheelDelta follows the pixels: 1 or 3 per pixel.
+    if (start) notch = ticks >= 24 && Math.abs(ticks - Math.abs(dy)) > 1 && Math.abs(ticks - 3 * Math.abs(dy)) > 1 ? ticks : 0;
+    if (notch) {
+      notch = Math.min(notch, Math.max(24, ticks));
+      step = Math.round(ticks / notch) * (dy < 0 ? -1 : 1);
+    } else {
+      if (start || dy * wheelSum < 0) wheelSum = dy < 0 ? -296 : 296;
+      wheelSum += dy;
+      step = Math.trunc(wheelSum / 300);
+      wheelSum -= step * 300;
+    }
+    if (step) show(current + step, true, true);
+  }, { passive: true });
 
   var startX = null;
   view.addEventListener('pointerdown', function (e) { startX = e.pointerType === 'mouse' || wide ? null : e.clientX; });
