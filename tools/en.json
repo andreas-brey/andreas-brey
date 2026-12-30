@@ -2,8 +2,8 @@
   "text": {
     "skip": "Skip to main content",
     "langLabel": "Français",
-    "coursesLabel": "My self-study courses",
-    "coursesNote": "Slide courses, in French.",
+    "coursesLabel": "My courses",
+    "coursesNote": "Put together to go deeper, in French.",
     "courseA11y": "Digital accessibility (WAS, RGAA)",
     "courseFullstack": "Full stack engineer",
     "role": "Senior front-end engineer, accessibility and agentic development",
