@@ -5847,10 +5847,11 @@ La suite se fait clavier en main : le parcours proposé plus haut, tutoriel d�
   }
 
   // The address and the announcement of the current slide. A fast wheel waits for the last slide.
-  var settling;
+  var settling, storeKey = 'slide:' + location.pathname;
   function settle(announce) {
     var s = slides[current];
     if (location.hash.slice(1) !== s.id) history.replaceState(null, '', '#' + s.id);
+    try { localStorage.setItem(storeKey, s.id); } catch (e) { /* storage blocked */ }
     if (announce !== false) live.textContent = 'Slide ' + (current + 1) + ' sur ' + slides.length + ' : ' + titleOf(s);
   }
 
@@ -5873,6 +5874,8 @@ La suite se fait clavier en main : le parcours proposé plus haut, tutoriel d�
   }
 
   function fromHash() { var i = ids.indexOf(decodeURIComponent(location.hash.slice(1))); return i < 0 ? 0 : i; }
+  // The last slide read in this course, or the first one. An address with a slide wins over it.
+  function lastRead() { try { return ids.indexOf(localStorage.getItem(storeKey)); } catch (e) { return 0; } }
 
   // Not the change event: Firefox does not fire it when the same number is typed again.
   function goToNumber() {
@@ -5973,7 +5976,7 @@ La suite se fait clavier en main : le parcours proposé plus haut, tutoriel d�
   });
 
   fit();
-  show(fromHash(), false);
+  show(location.hash ? fromHash() : lastRead(), false);
 })();</script>
 </body>
 </html>

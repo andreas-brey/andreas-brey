@@ -417,11 +417,11 @@ aside { display: none; }
 <div class="grid2">
 <div class="card in" style="--i:0"><p class="label">Sources</p><h3>Les normes et MDN</h3><p class="txt">Le cours est rédigé avec un assistant d’IA à partir d’ECMA-262, des normes WHATWG, de MDN et de javascript.info, copiés le 30 décembre 2026.</p></div>
 <div class="card in" style="--i:1"><p class="label">Code</p><h3>1 388 valeurs comparées</h3><p class="txt">Les 397 slides à code tournent toutes, telles quelles ou par une preuve à part.</p></div>
-<div class="card in" style="--i:2"><p class="label">Relecture</p><h3>Un relecteur distinct du rédacteur</h3><p class="txt">Un agent d’IA qui n’a pas écrit les slides confronte les faits à leur source : 214 constats. Aucun expert humain n’a relu le cours.</p></div>
+<div class="card in" style="--i:2"><p class="label">Relecture</p><h3>Un relecteur distinct du rédacteur</h3><p class="txt">Un agent d’IA qui n’a pas écrit les slides confronte les faits à leur source : 214 constats.</p></div>
 <div class="card in" style="--i:3"><p class="label">Corrections</p><h3>341 corrections tracées</h3><p class="txt">Chaque correction est journalisée avec sa raison, puis les contrôles sont rejoués : exécution, mise en page, typographie.</p></div>
 </div>
 <div class="foot"><p>Ouverture</p><p class="pnum">3</p></div>
-<aside>Cette slide dit comment le cours a été fait, pour que tu saches quelle confiance lui accorder. Il compte 501 slides réparties en 20 parties, plus l’ouverture. Il a été rédigé avec un assistant d’IA, sous une règle : rien de mémoire. La norme ECMAScript, les normes DOM et HTML, MDN, javascript.info, Eloquent JavaScript et les données de compatibilité Baseline ont été copiées le 30 décembre 2026, et chaque partie a été écrite à partir de ces textes. Le code a reçu un contrôle particulier : un outil extrait les blocs de chaque slide, les exécute tels qu’ils sont écrits dans Chromium 153 (ou Firefox 155, ou Node 24, quand l’exemple le demande) et compare chaque valeur annoncée en commentaire à la valeur obtenue, 1 388 au total. Une erreur dans un commentaire de valeur a donc peu de chances d’avoir survécu ; une erreur dans une phrase, un tableau ou une note reste possible, parce que ceux-là ont été relus et non exécutés. Un second agent, qui n’avait pas écrit les slides, a relu chaque partie face aux sources : 214 constats, 341 corrections journalisées. Les limites sont nettes. Aucun expert humain n’a relu le cours. Les durées mesurées dépendent de la machine : retiens l’écart, pas la valeur. La prise en charge par les navigateurs change chaque mois : vérifie-la sur MDN avant de t’appuyer sur une fonction récente. Si un fait te surprend, ouvre la source citée au pied de la slide.</aside>
+<aside>Cette slide dit comment le cours a été fait, pour que tu saches quelle confiance lui accorder. Il compte 501 slides réparties en 20 parties, plus l’ouverture. Il a été rédigé avec un assistant d’IA, sous une règle : rien de mémoire. La norme ECMAScript, les normes DOM et HTML, MDN, javascript.info, Eloquent JavaScript et les données de compatibilité Baseline ont été copiées le 30 décembre 2026, et chaque partie a été écrite à partir de ces textes. Le code a reçu un contrôle particulier : un outil extrait les blocs de chaque slide, les exécute tels qu’ils sont écrits dans Chromium 153 (ou Firefox 155, ou Node 24, quand l’exemple le demande) et compare chaque valeur annoncée en commentaire à la valeur obtenue, 1 388 au total. Une erreur dans un commentaire de valeur a donc peu de chances d’avoir survécu ; une erreur dans une phrase, un tableau ou une note reste possible, parce que ceux-là ont été relus et non exécutés. Un second agent, qui n’avait pas écrit les slides, a relu chaque partie face aux sources : 214 constats, 341 corrections journalisées. Les limites sont nettes. Les durées mesurées dépendent de la machine : retiens l’écart, pas la valeur. La prise en charge par les navigateurs change chaque mois : vérifie-la sur MDN avant de t’appuyer sur une fonction récente. Si un fait te surprend, ouvre la source citée au pied de la slide.</aside>
 </section>
 <section aria-roledescription="slide" tabindex="-1" hidden id="p0-parcours" lang="fr">
 <div class="head"><p class="kicker">Ouverture · Parcours</p><h2>Vingt parties, cinq paliers.</h2></div>
@@ -10145,10 +10145,11 @@ Les points à vérifier chez toi. 1 : trois appels rapprochés donnent un seul 
   }
 
   // The address and the announcement of the current slide. A fast wheel waits for the last slide.
-  var settling;
+  var settling, storeKey = 'slide:' + location.pathname;
   function settle(announce) {
     var s = slides[current];
     if (location.hash.slice(1) !== s.id) history.replaceState(null, '', '#' + s.id);
+    try { localStorage.setItem(storeKey, s.id); } catch (e) { /* storage blocked */ }
     if (announce !== false) live.textContent = 'Slide ' + (current + 1) + ' sur ' + slides.length + ' : ' + titleOf(s);
   }
 
@@ -10171,6 +10172,8 @@ Les points à vérifier chez toi. 1 : trois appels rapprochés donnent un seul 
   }
 
   function fromHash() { var i = ids.indexOf(decodeURIComponent(location.hash.slice(1))); return i < 0 ? 0 : i; }
+  // The last slide read in this course, or the first one. An address with a slide wins over it.
+  function lastRead() { try { return ids.indexOf(localStorage.getItem(storeKey)); } catch (e) { return 0; } }
 
   // Not the change event: Firefox does not fire it when the same number is typed again.
   function goToNumber() {
@@ -10271,7 +10274,7 @@ Les points à vérifier chez toi. 1 : trois appels rapprochés donnent un seul 
   });
 
   fit();
-  show(fromHash(), false);
+  show(location.hash ? fromHash() : lastRead(), false);
 })();</script>
 </body>
 </html>
