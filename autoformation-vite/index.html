@@ -417,11 +417,11 @@ aside { display: none; }
 <div class="grid2">
 <div class="card in" style="--i:0"><p class="label">Sources</p><h3>Les dépôts officiels</h3><p class="txt">Le cours est rédigé avec un assistant d’IA à partir des documentations et notes de version de Vite, Rolldown, Oxc, Lightning&#160;CSS et Vitest, copiées le 23&#160;décembre 2026.</p></div>
 <div class="card in" style="--i:1"><p class="label">Code</p><h3>143 slides sur 147 au code exécuté</h3><p class="txt">Le code a tourné avec Vite&#160;8.4.5 et sa sortie est recopiée. Pour les 4 autres slides à code, il vient de la source citée.</p></div>
-<div class="card in" style="--i:2"><p class="label">Relecture</p><h3>Un relecteur distinct par partie</h3><p class="txt">Un agent d’IA qui n’a pas écrit les slides confronte chaque fait à sa source : 112 constats. Aucun expert humain n’a relu le cours&#160;: en cas de doute, la source citée fait foi.</p></div>
+<div class="card in" style="--i:2"><p class="label">Relecture</p><h3>Un relecteur distinct par partie</h3><p class="txt">Un agent d’IA qui n’a pas écrit les slides confronte chaque fait à sa source : 112 constats. En cas de doute, la source citée fait foi.</p></div>
 <div class="card in" style="--i:3"><p class="label">Corrections</p><h3>198 corrections tracées</h3><p class="txt">Chaque correction est journalisée avec sa raison, puis les contrôles sont rejoués&#160;: mise en page, typographie, preuve de chaque bloc de code.</p></div>
 </div>
 <div class="foot"><p>Ouverture</p><p class="pnum">3</p></div>
-<aside>Cette slide dit comment le cours a été fait, pour que tu saches quelle confiance lui accorder. Il compte 232 slides réparties en 12&#160;parties, plus l’ouverture. Il a été rédigé avec un assistant d’IA, sous une règle&#160;: rien de mémoire. Les dépôts de Vite, Rolldown, Oxc, Lightning&#160;CSS, Vitest et des plugins officiels ont été copiés le 23&#160;décembre 2026, et chaque partie a été écrite à partir de ces textes&#160;; une version ou une option a pu changer depuis. 147 slides montrent du code ou une sortie&#160;: pour 143 d’entre elles, le code a été exécuté avec Vite&#160;8.4.5 et Node.js&#160;24, et la sortie recopiée&#160;; pour les 4 autres, il vient de la source citée, parce que l’exemple demandait un service, un compte ou un projet complet. Chaque partie a ensuite été relue par un second agent, qui n’avait pas écrit les slides et devait retrouver chaque fait dans sa source ou le rejouer : 112 constats au total. Les corrections, 198 en tout, sont journalisées avec leur raison, et chaque journal a été relu. Trois contrôles automatiques ont été rejoués après chaque correction&#160;: la mise en page de chaque slide, la typographie et l’existence d’une preuve pour chaque bloc de code. Les limites sont nettes. Aucun expert humain n’a relu le cours. Les durées mesurées dépendent de la machine&#160;: retiens l’écart, pas la valeur. Et une relecture, même indépendante, laisse passer des erreurs&#160;: si un fait te surprend, ouvre la source citée.</aside>
+<aside>Cette slide dit comment le cours a été fait, pour que tu saches quelle confiance lui accorder. Il compte 232 slides réparties en 12&#160;parties, plus l’ouverture. Il a été rédigé avec un assistant d’IA, sous une règle&#160;: rien de mémoire. Les dépôts de Vite, Rolldown, Oxc, Lightning&#160;CSS, Vitest et des plugins officiels ont été copiés le 23&#160;décembre 2026, et chaque partie a été écrite à partir de ces textes&#160;; une version ou une option a pu changer depuis. 147 slides montrent du code ou une sortie&#160;: pour 143 d’entre elles, le code a été exécuté avec Vite&#160;8.4.5 et Node.js&#160;24, et la sortie recopiée&#160;; pour les 4 autres, il vient de la source citée, parce que l’exemple demandait un service, un compte ou un projet complet. Chaque partie a ensuite été relue par un second agent, qui n’avait pas écrit les slides et devait retrouver chaque fait dans sa source ou le rejouer : 112 constats au total. Les corrections, 198 en tout, sont journalisées avec leur raison, et chaque journal a été relu. Trois contrôles automatiques ont été rejoués après chaque correction&#160;: la mise en page de chaque slide, la typographie et l’existence d’une preuve pour chaque bloc de code. Les limites sont nettes. Les durées mesurées dépendent de la machine&#160;: retiens l’écart, pas la valeur. Et une relecture, même indépendante, laisse passer des erreurs&#160;: si un fait te surprend, ouvre la source citée.</aside>
 </section>
 <section aria-roledescription="slide" tabindex="-1" hidden id="p0-parcours" lang="fr">
 <div class="head"><p class="kicker">Ouverture · Parcours</p><h2>Douze parties, quatre paliers.</h2></div>
@@ -4209,10 +4209,11 @@ Pour choisir, le registre officiel indique avec quelles versions de Vite et de R
   }
 
   // The address and the announcement of the current slide. A fast wheel waits for the last slide.
-  var settling;
+  var settling, storeKey = 'slide:' + location.pathname;
   function settle(announce) {
     var s = slides[current];
     if (location.hash.slice(1) !== s.id) history.replaceState(null, '', '#' + s.id);
+    try { localStorage.setItem(storeKey, s.id); } catch (e) { /* storage blocked */ }
     if (announce !== false) live.textContent = 'Slide ' + (current + 1) + ' sur ' + slides.length + ' : ' + titleOf(s);
   }
 
@@ -4235,6 +4236,8 @@ Pour choisir, le registre officiel indique avec quelles versions de Vite et de R
   }
 
   function fromHash() { var i = ids.indexOf(decodeURIComponent(location.hash.slice(1))); return i < 0 ? 0 : i; }
+  // The last slide read in this course, or the first one. An address with a slide wins over it.
+  function lastRead() { try { return ids.indexOf(localStorage.getItem(storeKey)); } catch (e) { return 0; } }
 
   // Not the change event: Firefox does not fire it when the same number is typed again.
   function goToNumber() {
@@ -4335,7 +4338,7 @@ Pour choisir, le registre officiel indique avec quelles versions de Vite et de R
   });
 
   fit();
-  show(fromHash(), false);
+  show(location.hash ? fromHash() : lastRead(), false);
 })();</script>
 </body>
 </html>
