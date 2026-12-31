@@ -447,6 +447,8 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---------- Sections ---------- */
 section { padding-block: var(--rhythm); }
 section + section { border-top: 1px solid var(--rule); }
+/* La frise et le bloc d'ouverture se suivent sans filet. */
+.path-section + section { border-top: 0; }
 /* Le bloc d'ouverture respire plus que les autres : c'est lui qui porte le
    positionnement, et cela casse le pas régulier de la page. */
 .section-lead { padding-block: calc(var(--rhythm) * 1.3); }
