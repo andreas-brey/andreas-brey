@@ -401,131 +401,48 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .jumps .cv-link:hover { text-decoration: underline 2px; }
 
-/* ---------- Frise de mesure ----------
-   Au-dessus de 34rem, chaque segment occupe une largeur proportionnelle à sa
-   durée réelle et le repère pointillé tombe sur juin 2012. En dessous, les
-   segments s'empilent : ce n'est plus une échelle mais une liste datée, et la
-   légende cesse alors d'annoncer une proportionnalité. */
-.measure { margin: var(--rhythm) 0 0; }
-.measure-bar {
-  position: relative;
-  display: flex;
-  margin-top: 5.2rem;
-  border-block: 1px solid var(--rule);
-  border-inline-start: 1px solid var(--rule);
-}
-.measure-seg {
-  min-width: 0;
-  padding: 0.7rem 0.6rem 0.85rem;
-  border-inline-end: 1px solid var(--rule);
-}
-/* Deux segments sur une échelle de 2009 à 2026 : 2009-2015, puis 2015-2026. */
-.measure-seg:nth-child(1) { flex: 0 0 35.3%; background: var(--paper-alt); }
-.measure-seg:nth-child(2) { flex: 0 0 64.7%; }
-.seg-years {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.03em;
-  color: var(--ink-muted);
-  font-variant-numeric: tabular-nums;
-}
-.seg-name {
-  display: block;
-  margin-top: 0.3rem;
-  font-size: 0.9375rem;
-  line-height: 1.25;
-  hyphens: manual;
-}
-.seg-note {
-  display: block;
-  margin-top: 0.2rem;
-  font-size: 0.8125rem;
-  line-height: 1.3;
-  color: var(--ink-muted);
-}
-.tick {
-  position: absolute;
-  top: -2.4rem;
-  left: 20.6%;
-  height: 2.4rem;
-  display: flex;
-  align-items: flex-start;
-  border-inline-start: 2px dotted var(--accent);
-  padding-inline-start: 0.45rem;
-}
-.tick-label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1.2;
-  letter-spacing: 0.02em;
-  color: var(--accent);
-  white-space: nowrap;
-}
-/* Jalons techniques : le miroir du repère de 2012. Chaque trait tombe sur son
-   année, le libellé s'écrit à sa gauche et monte d'un cran pour ne pas croiser
-   les autres. */
-.mark {
-  position: absolute;
-  /* 0.825rem : la hauteur d'une ligne de libellé. La boîte ne couvre que son
-     libellé, le trait est dessiné à part pour ne recouvrir aucun autre texte. */
-  bottom: calc(100% + var(--rise) - 0.825rem);
-  display: flex;
-  padding-inline-end: 0.45rem;
-  transform: translateX(-100%);
-}
-.mark::after {
+/* ---------- Frise du parcours ----------
+   Une vraie liste ordonnée, lue telle quelle par un lecteur d'écran. Quatre
+   colonnes égales sur deux lignes en grand écran, une seule colonne verticale
+   en petit : la bordure de chaque étape dessine le trait de la frise. */
+.path-section { padding-block: calc(var(--rhythm) * 0.8) 0; }
+.path { list-style: none; margin: 0; padding: 0; display: grid; }
+.path li { position: relative; border: 0 solid var(--accent); }
+.path li::before {
   content: "";
   position: absolute;
-  top: 0;
-  right: 0;
-  height: var(--rise);
-  border-inline-end: 2px dotted var(--accent);
+  box-sizing: border-box;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--paper);
 }
-/* 2024, 2025 et 2026 sur la même échelle. */
-.mark:nth-child(1) { left: 88.2%; --rise: 2.4rem; }
-.mark:nth-child(2) { left: 94.1%; --rise: 3.8rem; }
-.mark:nth-child(3) { left: 100%; --rise: 5.2rem; }
-.measure figcaption {
-  margin-top: 1.1rem;
-  max-width: 58ch;
+/* L'étape en cours : point plein et cerclé. */
+.path .now::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--accent);
+}
+.path-year {
+  display: block;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.6;
-  letter-spacing: 0.02em;
-  color: var(--ink-muted);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
-@media (max-width: 34rem) {
-  .measure-bar {
-    display: block;
-    margin-top: 0;
-    border-block: 0;
-    border-inline-start: 0;
-  }
-  .measure-seg {
-    padding-inline: 0;
-    border-inline-end: 0;
-    border-block-start: 1px solid var(--rule);
-  }
-  .measure-seg:nth-child(1) { background: none; }
-  .tick {
-    position: static;
-    display: block;
-    height: auto;
-    padding: 0.5rem 0 0;
-    border-inline-start: 0;
-  }
-  .mark {
-    position: static;
-    display: block;
-    padding: 0.35rem 0 0;
-    transform: none;
-  }
-  .mark::after { content: none; }
-  .mark .tick-label { white-space: normal; }
-  .scale-note { display: none; }
+.path h3 { margin: 0.45rem 0 0.3rem; font-size: 1.0625rem; line-height: 1.25; text-wrap: balance; }
+.path p { margin: 0; font-size: 0.9375rem; line-height: 1.45; color: var(--ink-muted); }
+@media (min-width: 40rem) {
+  .path { grid-template-columns: repeat(4, 1fr); row-gap: 3rem; }
+  .path li { border-block-start-width: 2px; padding: 1.5rem 1.4rem 0 0; }
+  .path li::before { top: calc(-0.45rem - 1px); left: 0; }
+}
+@media (max-width: 39.99rem) {
+  .path li { border-inline-start-width: 2px; margin-inline-start: 0.45rem; padding: 0 0 1.75rem 1.5rem; }
+  .path li:last-child { padding-block-end: 0; }
+  .path li::before { top: 0.3rem; left: calc(-0.45rem - 1px); }
+  .path-year { font-size: 1.25rem; }
 }
 
 /* ---------- Sections ---------- */
@@ -747,35 +664,51 @@ footer { padding-block: 0 clamp(2.5rem, 6vw, 4rem); }
     </div>
   </header>
 
-  <figure class="measure">
-    <div class="measure-bar" aria-hidden="true">
-      <div class="measure-seg">
-        <span class="seg-years"><span>2009</span></span>
-        <span class="seg-name">Titanium</span>
-        <span class="seg-note" data-i18n="seg1Note">.NET, then an assignment at Ortho Clinical Diagnostics</span>
-        <!-- Le repère vit dans le segment de son époque : positionné sur l'échelle
-             en grand écran, il reste au bon endroit une fois la frise empilée. -->
-        <span class="tick"><span class="tick-label" data-i18n="tick">CNAM engineering degree, June 2012</span></span>
-      </div>
-      <div class="measure-seg">
-        <span class="seg-years"><span>2015</span><span data-i18n="segNow">today</span></span>
-        <span class="seg-name" data-i18n="seg3">Four J's Development Tools</span>
-        <!-- Comme le repère de 2012, les jalons vivent dans leur segment : posés
-             sur l'échelle en grand écran, listés sous lui une fois empilés. -->
-        <span class="marks">
-          <span class="mark"><span class="tick-label">2024 · Vite</span></span>
-          <span class="mark"><span class="tick-label" data-i18n="mark2">2025 · Accessibility as a product requirement, TestCafe</span></span>
-          <span class="mark"><span class="tick-label">2026 · Playwright</span></span>
-        </span>
-      </div>
-    </div>
-    <figcaption>
-      <!-- La frise est masquée aux lecteurs d'écran : ses jalons sont redits ici. -->
-      <span class="visually-hidden" data-i18n="marksAlt">Technical milestones: Vite in 2024, accessibility as a product requirement and TestCafe in 2025, Playwright in 2026.</span>
-      <span data-i18n="measureCaption">Two employers: Titanium, an IT services company in Strasbourg, then Four J's Development Tools since 2015.</span>
-      <span class="scale-note" data-i18n="scaleNote">The scale above is proportional to how long each period actually lasted.</span>
-    </figcaption>
-  </figure>
+  <section class="path-section" aria-labelledby="s-path">
+    <h2 class="label" id="s-path" data-i18n="pathTitle">Sixteen years, eight milestones</h2>
+    <ol class="path">
+      <li>
+        <span class="path-year">2009</span>
+        <h3 data-i18n="step1Title">First business software</h3>
+        <p data-i18n="step1">.NET applications at Titanium, in Strasbourg.</p>
+      </li>
+      <li>
+        <span class="path-year">2012</span>
+        <h3 data-i18n="step2Title">Engineering degree, then the web</h3>
+        <p data-i18n="step2">CNAM degree, then three years of JavaScript in medical diagnostics.</p>
+      </li>
+      <li>
+        <span class="path-year">2015</span>
+        <h3 data-i18n="step3Title">A product from its first release</h3>
+        <p data-i18n="step3">I join Four J's and build the Genero web client with the team.</p>
+      </li>
+      <li>
+        <span class="path-year">2018</span>
+        <h3 data-i18n="step4Title">A high-contrast theme</h3>
+        <p data-i18n="step4">So that people with low vision can read the application.</p>
+      </li>
+      <li>
+        <span class="path-year">2023</span>
+        <h3 data-i18n="step5Title">Faster large tables</h3>
+        <p data-i18n="step5">Only the visible columns stay loaded in the page.</p>
+      </li>
+      <li>
+        <span class="path-year">2025</span>
+        <h3 data-i18n="step6Title">Accessibility as a product requirement</h3>
+        <p data-i18n="step6">Considered from the design stage, no longer only as a fix.</p>
+      </li>
+      <li>
+        <span class="path-year">2026</span>
+        <h3 data-i18n="step7Title">React and Playwright</h3>
+        <p data-i18n="step7">React certificate, and automated tests on every release.</p>
+      </li>
+      <li class="now">
+        <span class="path-year">2026</span>
+        <h3 data-i18n="step8Title">AI agents every day</h3>
+        <p data-i18n="step8">Several in parallel, and nothing goes in without a test.</p>
+      </li>
+    </ol>
+  </section>
 
   <section class="section-lead" aria-labelledby="s-intro">
     <h2 class="visually-hidden" id="s-intro" data-i18n="introTitle">In brief</h2>
